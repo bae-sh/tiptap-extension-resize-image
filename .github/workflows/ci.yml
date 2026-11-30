@@ -31,8 +31,11 @@ jobs:
         with:
           node-version: 24
           cache: yarn
-      - run: yarn install --frozen-lockfile
       # peerDependencies accept Tiptap ^2, so check the source against it too.
+      # Resolve from scratch like a fresh Tiptap 2 install. Adding Tiptap 2 on top of
+      # the Tiptap 3 lockfile can install two copies of a prosemirror package,
+      # which breaks tsc.
+      - run: rm yarn.lock
       - run: >
           yarn add --dev
           @tiptap/core@^2 @tiptap/pm@^2 @tiptap/extension-image@^2
